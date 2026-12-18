@@ -1329,7 +1329,7 @@ function gameOver() {
 window.addEventListener('keydown', e => {
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
   keys[e.code] = true;
-  if (e.code === 'KeyP' || e.code === 'Escape') togglePause();
+  if ((e.code === 'KeyP' || e.code === 'Escape' || e.code === 'Space') && !e.repeat) togglePause();
 });
 window.addEventListener('keyup', e => { keys[e.code] = false; });
 window.addEventListener('blur', () => { for (const k in keys) delete keys[k]; });
