@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>末日幸存者 · 僵尸围城</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+
+    <!-- ============ HUD ============ -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="hud-left">
+          <div class="stat-box">
+            <div class="timer" id="timer">00:00</div>
+            <div class="stat-sub"><span id="wave-label">第 1 波</span> · <span id="difficulty-label">安全</span></div>
+          </div>
+          <div class="weapon-icons" id="weapon-icons"></div>
+        </div>
+        <div class="hud-right">
+          <div class="kill-box">
+            <div class="kill-icon">☠</div>
+            <div><div class="kill-num" id="kills">0</div><div class="stat-sub">击杀</div></div>
+          </div>
+          <button class="icon-btn" id="pause-btn" title="暂停 (P)">⏸</button>
+        </div>
+      </div>
+
+      <div id="swarm-banner" class="swarm-banner hidden">⚠ 尸潮围攻 ⚠</div>
+
+      <div class="hud-bottom">
+        <div class="hp-row">
+          <div class="hp-bar"><div class="hp-fill" id="hp-fill"></div></div>
+          <span class="hp-text" id="hp-text">120 / 120</span>
+        </div>
+        <div class="xp-row">
+          <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+          <span class="level-badge">Lv.<b id="level">1</b></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 开始界面 ============ -->
+    <div id="start-screen" class="screen">
+      <div class="panel start-panel">
+        <div class="title-deco">☣</div>
+        <h1>末日幸存者</h1>
+        <p class="subtitle">僵尸围城 · 现代武器生存战</p>
+        <div class="desc">
+          城市已经沦陷。用手中的枪炮、激光与导弹，在无尽的尸潮中活下去。
+          击杀僵尸获取经验，升级解锁更强武器与强化。
+        </div>
+        <div class="control-grid">
+          <div class="control-item"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移动</span></div>
+          <div class="control-item"><kbd>方向键</kbd><span>移动</span></div>
+          <div class="control-item"><kbd>P</kbd><span>暂停</span></div>
+          <div class="control-item"><span class="mouse-icon">✛</span><span>按住拖动移动</span></div>
+        </div>
+        <div class="note">武器会自动瞄准最近的僵尸开火 · 地图中会出现补给宝箱</div>
+        <button class="primary-btn" id="start-btn">开始生存</button>
+        <div class="meta-entry">
+          <span>库存残骸 <b id="meta-currency-start">0</b></span>
+          <button class="text-btn" id="meta-btn">基地强化 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 基地强化（局外） ============ -->
+    <div id="meta-screen" class="screen hidden">
+      <div class="panel meta-panel">
+        <div class="meta-head">
+          <div class="meta-icon">🏚️</div>
+          <div>
+            <h2>基地强化</h2>
+            <p>永久生效 · 当前残骸 <b id="meta-currency">0</b></p>
+          </div>
+        </div>
+        <div class="meta-grid" id="meta-grid"></div>
+        <button class="primary-btn" id="meta-close-btn">返回</button>
+      </div>
+    </div>
+
+    <!-- ============ 选择界面（升级 / 宝箱共用） ============ -->
+    <div id="levelup-screen" class="screen hidden">
+      <div class="panel levelup-panel">
+        <div class="levelup-head">
+          <div class="levelup-icon" id="choice-icon">⬆</div>
+          <div>
+            <h2 id="choice-title">等级提升！</h2>
+            <p id="choice-subtitle">选择一项强化继续战斗</p>
+          </div>
+        </div>
+        <div class="options" id="levelup-options"></div>
+      </div>
+    </div>
+
+    <!-- ============ 暂停界面 ============ -->
+    <div id="pause-screen" class="screen hidden">
+      <div class="panel small-panel">
+        <h2>已暂停</h2>
+        <p id="pause-stats">存活 00:00 · 击杀 0</p>
+        <button class="primary-btn" id="resume-btn">继续战斗</button>
+        <button class="ghost-btn" id="quit-btn">放弃本局</button>
+      </div>
+    </div>
+
+    <!-- ============ 结束界面 ============ -->
+    <div id="gameover-screen" class="screen hidden">
+      <div class="panel small-panel">
+        <div class="result-icon">💀</div>
+        <h2>你被感染了</h2>
+        <p id="gameover-desc">尸潮吞没了你。</p>
+        <div class="result-stats">
+          <div><span id="final-time">00:00</span><small>存活时间</small></div>
+          <div><span id="final-level">1</span><small>等级</small></div>
+          <div><span id="final-kills">0</span><small>击杀</small></div>
+        </div>
+        <div class="reward-line">带回残骸 <b id="final-scrap">0</b></div>
+        <button class="primary-btn" id="restart-btn">再来一局</button>
+        <button class="ghost-btn" id="gameover-meta-btn">去基地强化</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
